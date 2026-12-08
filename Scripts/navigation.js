@@ -245,6 +245,18 @@ function hidePageLoader() {
     }
 }
 
+// Browser back/forward can restore a page from cache without firing load.
+window.addEventListener('load', hidePageLoader);
+window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+        showPageLoader();
+        window.setTimeout(hidePageLoader, 800);
+        return;
+    }
+
+    hidePageLoader();
+});
+
 // Show a brief loading state before moving to another page in the prototype.
 document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
@@ -273,7 +285,7 @@ document.addEventListener('click', event => {
 
     window.setTimeout(() => {
         window.location.href = href;
-    }, 450);
+    }, 800);
 });
 
 function triggerSearch() {
